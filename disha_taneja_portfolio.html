@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disha Taneja — Social Media Portfolio</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --pink: #E91E8C;
+    --pink-light: #fce4f3;
+    --dark: #111111;
+    --mid: #444444;
+    --light: #f7f5f2;
+    --white: #ffffff;
+    --accent: #FF6B35;
+    --teal: #00C9A7;
+    --border: rgba(0,0,0,0.08);
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    height: 64px;
+  }
+  .nav-logo {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--dark);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--pink); }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+  }
+  nav ul a {
+    font-size: 14px;
+    color: var(--mid);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--pink); }
+  .nav-cta {
+    background: var(--pink);
+    color: #fff !important;
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 13px !important;
+    transition: opacity 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; color: #fff !important; }
+
+  /* SECTIONS */
+  section { padding: 100px 5%; }
+  .section-tag {
+    display: inline-block;
+    background: var(--pink-light);
+    color: var(--pink);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  h1, h2, h3 { letter-spacing: -0.5px; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 120px;
+    padding-bottom: 80px;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(233,30,140,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.08;
+    margin-bottom: 24px;
+    color: var(--dark);
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--pink);
+  }
+  .hero-desc {
+    font-size: 18px;
+    color: var(--mid);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 480px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn-primary {
+    background: var(--pink);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--dark);
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1.5px solid var(--border);
+    transition: border-color 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--pink); transform: translateY(-1px); }
+
+  .hero-photo-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .hero-photo {
+    width: 420px;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 24px;
+    display: block;
+    background: var(--pink-light);
+    position: relative;
+    z-index: 1;
+  }
+  .hero-photo-placeholder {
+    width: 420px;
+    height: 520px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #fce4f3 0%, #f9c6e8 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--pink);
+    font-size: 14px;
+    font-weight: 500;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+    border: 2px dashed rgba(233,30,140,0.3);
+  }
+  .hero-photo-placeholder svg { width: 48px; height: 48px; opacity: 0.5; }
+  .hero-badge {
+    position: absolute;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    z-index: 2;
+    white-space: nowrap;
+  }
+  .badge-views { bottom: 60px; left: -30px; }
+  .badge-followers { top: 60px; right: -20px; }
+  .badge-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  /* STATS STRIP */
+  .stats-strip {
+    background: var(--dark);
+    padding: 48px 5%;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.1);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .stat-item {
+    background: var(--dark);
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .stat-number {
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--pink);
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--light);
+  }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .about h2 {
+    font-size: clamp(32px, 3vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+  .about p {
+    font-size: 17px;
+    color: var(--mid);
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+  .services-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .services-list li {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .services-list li::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--pink);
+    flex-shrink: 0;
+  }
+
+  /* SECTION HEADINGS */
+  .section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 64px;
+  }
+  .section-heading h2 {
+    font-size: clamp(32px, 3vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-heading p {
+    font-size: 18px;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  /* REELS GRID */
+  .reels-section { background: var(--white); }
+  .reels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .reel-card {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--white);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .reel-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+  }
+  .reel-embed {
+    width: 100%;
+    min-height: 480px;
+    border: none;
+    display: block;
+    background: #f0f0f0;
+  }
+  .reel-label {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+  }
+  .reel-label h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .reel-label p {
+    font-size: 13px;
+    color: var(--mid);
+  }
+
+  /* SOUTHSTART */
+  .southstart-section { background: var(--light); }
+  .southstart-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .southstart-reel .reel-card { max-width: 420px; }
+  .southstart-text h2 {
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .southstart-text p {
+    font-size: 17px;
+    color: var(--mid);
+    line-height: 1.75;
+    margin-bottom: 24px;
+  }
+  .pill-tag {
+    display: inline-block;
+    background: #111;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* CLIENT RESULTS */
+  .results-section { background: var(--white); }
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .result-card {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    background: var(--white);
+    transition: transform 0.2s;
+  }
+  .result-card:hover { transform: translateY(-2px); }
+  .result-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .client-name {
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .client-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .badge-startup { background: #e8f5e9; color: #2e7d32; }
+  .badge-app { background: #fce4ec; color: #c2185b; }
+  .badge-collab { background: #e3f2fd; color: #1565c0; }
+  .result-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .metric {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .metric-val {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--pink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .metric-desc {
+    font-size: 12px;
+    color: var(--mid);
+    line-height: 1.4;
+  }
+  .result-note {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.6;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background: var(--dark); }
+  .testimonials-section .section-tag {
+    background: rgba(233,30,140,0.15);
+    color: #ff69b4;
+  }
+  .testimonials-section .section-heading h2 { color: #fff; }
+  .testimonials-section .section-heading p { color: rgba(255,255,255,0.5); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .testimonial-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 32px;
+  }
+  .testimonial-quote {
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .author-role {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 2px;
+  }
+  .stars {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 16px;
+  }
+  .star {
+    width: 14px; height: 14px;
+    background: #FFB800;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--pink);
+    text-align: center;
+    padding: 100px 5%;
+  }
+  .cta-section h2 {
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 20px;
+    line-height: 1.1;
+  }
+  .cta-section p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 40px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+  .btn-white {
+    background: #fff;
+    color: var(--pink);
+    padding: 16px 36px;
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-white:hover { opacity: 0.9; transform: translateY(-2px); }
+  .cta-links {
+    margin-top: 32px;
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .cta-links a {
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .cta-links a:hover { color: #fff; }
+
+  /* FOOTER */
+  footer {
+    background: #0a0a0a;
+    padding: 32px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+  }
+  footer a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  footer a:hover { color: var(--pink); }
+  .footer-links { display: flex; gap: 20px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-inner, .about-inner, .southstart-inner {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .hero-photo-placeholder { width: 100%; height: 360px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .results-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+    .services-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Disha <span>Taneja</span></a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="https://linktr.ee/ViralWithD" target="_blank" class="nav-cta">Book a Call</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Social Media Manager · Content Creator · Strategist</p>
+      <h1>I make brands go <em>viral.</em></h1>
+      <p class="hero-desc">
+        Short-form videos. Real engagement. Actual growth.<br>
+        Based in Australia — working with startups, local businesses, and mission-driven brands that deserve to be seen.
+      </p>
+      <div class="hero-actions">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfCtwWuRQLnQhVwa2lCoeNYPDZyZos288y3keSYH-1GHFfu9w/viewform" target="_blank" class="btn-primary">Book a discovery call</a>
+        <a href="#work" class="btn-ghost">See my work</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <img src="disha_photo.png" class="hero-photo" alt="Disha Taneja" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="hero-photo-placeholder" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        Photo goes here
+      </div>
+      <div class="hero-badge badge-views">
+        <span class="badge-dot"></span> 320.1K views this month
+      </div>
+      <div class="hero-badge badge-followers">
+        +98.9% profile growth ↑
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-number">320K+</div>
+      <div class="stat-label">Views in 30 days</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">19,720%</div>
+      <div class="stat-label">Max view growth (client)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">113%</div>
+      <div class="stat-label">Follower growth delivered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">100+</div>
+      <div class="stat-label">Live event attendees driven</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div>
+      <span class="section-tag">About me</span>
+      <h2>Content that actually connects — not just looks good on a grid.</h2>
+      <p>
+        Hey, I'm Disha — a social media strategist and short-form video creator based in Australia. I specialise in building authentic online presence for brands that have something real to say.
+      </p>
+      <p>
+        I'm also the host of the <strong>Disha In Aus</strong> radio show, with 2,000+ of my own followers and a track record of results that speak for themselves. I don't do cookie-cutter content strategies — every approach is built around your specific audience, goals, and voice.
+      </p>
+    </div>
+    <div>
+      <p style="font-size: 15px; font-weight: 600; color: var(--dark); margin-bottom: 16px;">What I can do for you</p>
+      <ul class="services-list">
+        <li>Social media management</li>
+        <li>Short-form video creation</li>
+        <li>Content strategy</li>
+        <li>Brand collaborations</li>
+        <li>Campus & community events</li>
+        <li>Stakeholder mapping</li>
+        <li>Radio & podcast promo</li>
+        <li>Growth consulting</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REELS SECTION -->
+<section class="reels-section" id="work">
+  <div class="section-heading">
+    <span class="section-tag">Featured work</span>
+    <h2>Local restaurant collabs — Adelaide</h2>
+    <p>Walked in, ordered the food, filmed it raw. No script, no studio. Just genuine reactions and good vibes that drive real foot traffic.</p>
+  </div>
+  <div class="reels-grid">
+    <div class="reel-card">
+      <blockquote
+        class="instagram-media"
+        data-instgrm-captioned
+        data-instgrm-permalink="https://www.instagram.com/reel/DWbliGyChk0/"
+        data-instgrm-version="14"
+        style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0; max-width:100%; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);">
+      </blockquote>
+      <div class="reel-label">
+        <h4>Restaurant Collab #1</h4>
+        <p>Adelaide local dining — authentic short-form review</p>
+      </div>
+    </div>
+    <div class="reel-card">
+      <blockquote
+        class="instagram-media"
+        data-instgrm-captioned
+        data-instgrm-permalink="https://www.instagram.com/reel/DWN73naCmiK/"
+        data-instgrm-version="14"
+        style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0; max-width:100%; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);">
+      </blockquote>
+      <div class="reel-label">
+        <h4>Restaurant Collab #2</h4>
+        <p>Adelaide local dining — authentic short-form review</p>
+      </div>
+    </div>
+    <div class="reel-card">
+      <blockquote
+        class="instagram-media"
+        data-instgrm-captioned
+        data-instgrm-permalink="https://www.instagram.com/reel/DW3HsjjinkN/"
+        data-instgrm-version="14"
+        style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0; max-width:100%; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);">
+      </blockquote>
+      <div class="reel-label">
+        <h4>Restaurant Collab #3</h4>
+        <p>Adelaide local dining — authentic short-form review</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOUTHSTART -->
+<section class="southstart-section">
+  <div class="southstart-inner">
+    <div class="southstart-reel">
+      <div class="reel-card">
+        <blockquote
+          class="instagram-media"
+          data-instgrm-captioned
+          data-instgrm-permalink="https://www.instagram.com/reel/DWQWgEICp6P/"
+          data-instgrm-version="14"
+          style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:0; max-width:100%; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);">
+        </blockquote>
+        <div class="reel-label">
+          <h4>SouthStart 2025</h4>
+          <p>Australia's leading startup & innovation festival</p>
+        </div>
+      </div>
+    </div>
+    <div class="southstart-text">
+      <span class="pill-tag">Featured collab</span>
+      <h2>SouthStart — Australia's biggest startup festival.</h2>
+      <p>
+        SouthStart is Australia's leading startup and innovation festival, bringing together entrepreneurs, investors, and change-makers from across the country. Disha was brought on to create content that cut through — hitting the right audience at the right time.
+      </p>
+      <p>
+        The result? Content that felt native to the event, spread organically through the startup community, and built genuine awareness for the festival's mission.
+      </p>
+      <a href="https://www.instagram.com/reel/DWQWgEICp6P/" target="_blank" class="btn-primary" style="font-size: 14px; padding: 12px 24px;">Watch the reel on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENT RESULTS -->
+<section class="results-section" id="results">
+  <div class="section-heading">
+    <span class="section-tag">Client results</span>
+    <h2>The numbers don't lie.</h2>
+    <p>Real brands, real growth — delivered consistently from day one.</p>
+  </div>
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="result-card-header">
+        <span class="client-name">Psyquility</span>
+        <span class="client-badge badge-startup">Startup</span>
+      </div>
+      <div class="result-metrics">
+        <div class="metric">
+          <div class="metric-val">+19,720%</div>
+          <div class="metric-desc">Views growth in 2 weeks</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">+100%</div>
+          <div class="metric-desc">Follower growth in 14 days</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">10,505</div>
+          <div class="metric-desc">Total views delivered</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">785</div>
+          <div class="metric-desc">Profile visits in 2 weeks</div>
+        </div>
+      </div>
+      <p class="result-note">Started from near-zero. Exceeded every proposed target — significantly.</p>
+    </div>
+    <div class="result-card">
+      <div class="result-card-header">
+        <span class="client-name">Dapple</span>
+        <span class="client-badge badge-app">App</span>
+      </div>
+      <div class="result-metrics">
+        <div class="metric">
+          <div class="metric-val">~7,000</div>
+          <div class="metric-desc">Views on just 2 videos</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">10x</div>
+          <div class="metric-desc">Normal engagement rate</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">+113%</div>
+          <div class="metric-desc">Follower growth increase</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">100+</div>
+          <div class="metric-desc">ANU campus event attendees</div>
+        </div>
+      </div>
+      <p class="result-note">Built visibility from scratch — online and on-campus for a brand new startup.</p>
+    </div>
+    <div class="result-card">
+      <div class="result-card-header">
+        <span class="client-name">Nat Bannerman</span>
+        <span class="client-badge badge-collab">Creator</span>
+      </div>
+      <div class="result-metrics">
+        <div class="metric" style="grid-column: 1 / -1;">
+          <div class="metric-val" style="font-size: 18px; color: var(--dark);">"Disha brings a thoughtful, professional approach to every step."</div>
+        </div>
+      </div>
+      <p class="result-note">Guided platform strategy, refined messaging, and built a consistent, engaging social media presence from the ground up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-heading">
+    <span class="section-tag">Testimonials</span>
+    <h2>What clients actually say.</h2>
+    <p>Straight from LinkedIn — no spin, no edits.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="testimonial-quote">"Every target Disha proposed was hit with ease, and in many cases exceeded significantly. 106 follower growth in two weeks (+100%), 10,505 views (+19,720%), 785 profile visits (+9,713%). I could not be happier."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">ZF</div>
+        <div>
+          <p class="author-name">Zachariah Farag</p>
+          <p class="author-role">CEO, Psyquility</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="testimonial-quote">"Her creative content strategy led to two standout videos with ~7,000 views — around 10x our usual engagement — and helped drive a 113% increase in follower growth. She brings energy, insight, and genuine care to everything she does."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">KL</div>
+        <div>
+          <p class="author-name">Karen Li</p>
+          <p class="author-role">Founder, Dapple</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="testimonial-quote">"Disha brings a wealth of knowledge and strategic insight. She's not only highly skilled in the ever-changing world of social media, but also incredibly easy to work with: calm, clear, patient, and responsive."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">NB</div>
+        <div>
+          <p class="author-name">Nat Bannerman</p>
+          <p class="author-role">Neurodivergent Writer & Illustrator</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to make something real?</h2>
+  <p>Let's build content that actually connects — not just looks good on a grid.</p>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSfCtwWuRQLnQhVwa2lCoeNYPDZyZos288y3keSYH-1GHFfu9w/viewform" target="_blank" class="btn-white">Book a discovery call</a>
+  <div class="cta-links">
+    <a href="https://www.instagram.com/dishataneja3184_" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @dishataneja3184_
+    </a>
+    <a href="https://www.linkedin.com/in/disha-taneja-987ba11b8/" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      Disha Taneja
+    </a>
+    <a href="https://linktr.ee/ViralWithD" target="_blank">
+      🔗 linktr.ee/ViralWithD
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Disha Taneja. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/dishataneja3184_" target="_blank">Instagram</a>
+    <a href="https://www.linkedin.com/in/disha-taneja-987ba11b8/" target="_blank">LinkedIn</a>
+    <a href="https://linktr.ee/ViralWithD" target="_blank">Linktree</a>
+  </div>
+</footer>
+
+<!-- Instagram Embed Script -->
+<script async src="https://www.instagram.com/embed.js"></script>
+<script>
+  if (window.instgrm) {
+    window.instgrm.Embeds.process();
+  }
+  window.addEventListener('load', function() {
+    if (window.instgrm) {
+      window.instgrm.Embeds.process();
+    }
+  });
+</script>
+
+</body>
+</html>
